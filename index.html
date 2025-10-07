@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BoomLacky WebApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: #fff; text-align: center; }
+        h1 { color: #ffdd00; }
+        button {
+            display: block;
+            margin: 15px auto;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff7f50, #ffdd00);
+            color: #000;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 Добро пожаловать в BoomLacky!</h1>
+    <p>Выберите игру и начинайте зарабатывать звезды ✨</p>
+
+    <button onclick="startGame('cases')">💼 Кейсы</button>
+    <button onclick="startGame('mines')">💣 Мины</button>
+    <button onclick="startGame('cashup')">🚂 CashUp</button>
+    <button onclick="startGame('duel')">⚔️ Дуэль</button>
+    <button onclick="startGame('shooting')">🎯 Shooting Stars</button>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // развернуть окно WebApp
+
+        function startGame(gameType) {
+            const data = {
+                action: "start_game",
+                game: gameType,
+            };
+            tg.sendData(JSON.stringify(data));
+            alert("Игра " + gameType + " запущена! Данные отправлены боту.");
+        }
+    </script>
+
+</body>
+</html>
